@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- O app só carrega arquivos do próprio endereço e não pode se conectar a nenhum outro site. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Finanças Local</title>
+  <meta name="theme-color" content="#1C4F9C">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Finanças">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="boot" id="boot"><div><div class="tiles" aria-hidden="true"></div><p class="muted">Abrindo o Finanças Local…</p></div></div>
+  <div class="shell hidden" id="app">
+    <aside class="side">
+      <div class="tiles" aria-hidden="true"></div>
+      <div class="brand"><strong>Finanças Local</strong><span>Só neste aparelho</span></div>
+      <nav aria-label="Seções">
+        <ul class="nav">
+          <li><a href="#/" data-route="painel">Painel</a></li>
+          <li><a href="#/lancamentos" data-route="lancamentos">Lançamentos <span class="badge hidden nb-uncat" title="A classificar"></span></a></li>
+          <li><a href="#/importar" data-route="importar">Importar <span class="badge hidden nb-pending" title="Aguardando revisão"></span></a></li>
+          <li><a href="#/orcamentos" data-route="orcamentos">Orçamentos</a></li>
+          <li><a href="#/recorrentes" data-route="recorrentes">Assinaturas e recorrentes</a></li>
+          <li><a href="#/comparar" data-route="comparar">Comparar meses</a></li>
+          <li><a href="#/regras" data-route="regras">Regras de categoria</a></li>
+          <li><a href="#/duplicatas" data-route="duplicatas">Duplicatas</a></li>
+          <li><a href="#/relatorios" data-route="relatorios">Relatórios e backup</a></li>
+          <li><a href="#/mais" data-route="mais">Mais</a></li>
+        </ul>
+      </nav>
+      <div class="side-foot" id="side-foot"></div>
+    </aside>
+    <main class="main" id="main" tabindex="-1"></main>
+    <nav class="tabbar" aria-label="Seções principais">
+      <a href="#/" data-route="painel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3h8v10H3zM13 3h8v6h-8zM13 11h8v10h-8zM3 15h8v6H3z"/></svg>Painel</a>
+      <a href="#/lancamentos" data-route="lancamentos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Lançamentos<span class="badge hidden nb-uncat"></span></a>
+      <a href="#/importar" data-route="importar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>Importar<span class="badge hidden nb-pending"></span></a>
+      <a href="#/orcamentos" data-route="orcamentos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 6"/></svg>Orçamento</a>
+      <a href="#/mais" data-route="mais"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>Mais</a>
+    </nav>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="dlg"></dialog>
+  <script src="sql-wasm.js"></script>
+  <script src="fflate.min.js"></script>
+  <script src="jspdf.umd.min.js"></script>
+  <script src="jspdf.plugin.autotable.min.js"></script>
+  <script src="chart.umd.min.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
